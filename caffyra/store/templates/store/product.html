@@ -1,7 +1,46 @@
 {% extends 'store/base.html' %}{% load static %}{% load i18n %}{% block title %}{{ product.name }} — Caffyra{% endblock %}{% block og_title %}{{ product.name }} — Caffyra{% endblock %}{% block content %}
-<div class="breadcrumbs product-breadcrumb"><a href="{% url 'home' %}">خانه</a><span>/</span><a href="{% if product.kind == 'brewer' or product.kind == 'kettle' or product.kind == 'grinder' or product.kind == 'serveware' %}{% url 'equipment' %}{% else %}{% url 'shop' %}{% endif %}">{% if product.kind == 'brewer' or product.kind == 'kettle' or product.kind == 'grinder' or product.kind == 'serveware' %}تجهیزات{% else %}قهوه{% endif %}</a><span>/</span>{{ product.name }}</div>
-<section class="product-detail"><div class="product-detail-image"><img src="{{ product.image }}" alt="عکس محصول {{ product.name }}"><span class="image-caption">اشیای Caffyra / ۰۰{{ product.stock }}</span></div><div class="product-detail-copy"><p class="eyebrow">{{ product.origin }} <span>·</span> {{ product.process }}</p><h1>{{ product.name }}</h1><p class="detail-dek">{{ product.description }}</p><div class="detail-rating"><span class="rating-stars">منتخب Caffyra</span><span>انتخاب‌شده توسط تیم نمونه‌برشت · هنوز امتیازی از مشتریان ثبت نشده</span></div><div class="tasting-panel"><span class="mini-label">در فنجان</span><div class="tasting-chips">{% for note in product.tasting %}<span>{{ note }}</span>{% endfor %}</div></div>
-<div class="detail-facts">{% if product.kind == 'single-origin' or product.kind == 'blend' or product.kind == 'limited' %}<div><small>رُست</small><strong>{{ product.roast|fa_roast }}</strong><span class="roast-meter"><i class="roast-{{ product.roast|lower }}"></i></span></div><div><small>فرآوری</small><strong>{{ product.process }}</strong></div><div><small>خاستگاه</small><strong>{{ product.origin }}</strong></div><div><small>ارتفاع از سطح دریا</small><strong>{{ product.altitude }}</strong></div>{% else %}<div><small>مناسب برای</small><strong>{{ product.brew|join:", " }}</strong></div><div><small>جنس</small><strong>{{ product.process }}</strong></div><div><small>جزئیات</small><strong>{{ product.weight }}</strong></div>{% endif %}</div>
-<p class="detail-story">{{ product.story }}</p><form class="detail-buy" method="post" action="{% url 'add_to_cart' slug=product.id %}" data-add-cart>{% csrf_token %}<div><label for="quantity">تعداد</label><input id="quantity" name="quantity" type="number" min="1" max="20" value="1"></div><button class="button button-dark" type="submit">افزودن به سبد <span>·</span> {{ product.price|toman }} تومان</button></form>{% if product.subscription %}<p class="subscription-link">↻&nbsp; ایدهٔ باشگاه قهوه · پرداخت اشتراک در این نسخهٔ نمایشی فعال نیست.</p>{% endif %}<p class="detail-delivery">↗ جزئیات نمونهٔ ارسال · ارسال واقعی انجام نمی‌شود</p></div></section>
-<section class="product-lower"><div class="lower-heading"><p class="eyebrow">قهوه را به سبک خودتان دم کنید</p><h2>کمی راهنمایی <em>برای دم‌آوری.</em></h2><p>برای قهوهٔ دمی، نسبت قهوه به آب را با ۱:۱۶ شروع کنید؛ برای اسپرسو هم ۱۸ گرم قهوه بگیرید و ۳۶ گرم عصاره‌گیری کنید. سپس مطابق ذائقه‌تان تنظیم کنید.</p></div><div class="related-panel"><p class="eyebrow">یک پیشنهاد خوب برای قدم بعدی</p><h3>ترکیب پیشنهادی</h3>{% for item in related %}<div class="related-item"><a href="{% url 'product' slug=item.id %}">{{ item.name }}</a><span>{{ item.price|toman }} تومان</span><a href="{% url 'product' slug=item.id %}" aria-label="مشاهدهٔ {{ item.name }}">↗</a></div>{% endfor %}</div></section>
+خانه/{% if product.kind == 'brewer' or product.kind == 'kettle' or product.kind == 'grinder' or product.kind == 'serveware' %}تجهیزات{% else %}قهوه{% endif %}/{{ product.name }}
+عکس محصول {{ product.name }}اشیای Caffyra / ۰۰{{ product.stock }}
+{{ product.origin }} · {{ product.process }}
+
+{{ product.name }}
+{{ product.description }}
+
+منتخب Caffyraانتخاب‌شده توسط تیم نمونه‌برشت · هنوز امتیازی از مشتریان ثبت نشده
+در فنجان
+{% for note in product.tasting %}{{ note }}{% endfor %}
+{% if product.kind == 'single-origin' or product.kind == 'blend' or product.kind == 'limited' %}
+رُست{{ product.roast|fa_roast }}
+فرآوری{{ product.process }}
+خاستگاه{{ product.origin }}
+ارتفاع از سطح دریا{{ product.altitude }}
+{% else %}
+مناسب برای{{ product.brew|join:", " }}
+جنس{{ product.process }}
+جزئیات{{ product.weight }}
+{% endif %}
+{{ product.story }}
+
+{% csrf_token %}
+تعداد
+1
+افزودن به سبد · {{ product.price|toman }} تومان
+{% csrf_token %}{% if is_favorite %}♥ حذف از علاقه‌مندی‌ها{% else %}♡ افزودن به علاقه‌مندی‌ها{% endif %}
+{% if product.subscription %}
+↻  ایدهٔ باشگاه قهوه · پرداخت اشتراک در این نسخهٔ نمایشی فعال نیست.
+
+{% endif %}
+↗ جزئیات نمونهٔ ارسال · ارسال واقعی انجام نمی‌شود
+
+قهوه را به سبک خودتان دم کنید
+
+کمی راهنمایی برای دم‌آوری.
+برای قهوهٔ دمی، نسبت قهوه به آب را با ۱:۱۶ شروع کنید؛ برای اسپرسو هم ۱۸ گرم قهوه بگیرید و ۳۶ گرم عصاره‌گیری کنید. سپس مطابق ذائقه‌تان تنظیم کنید.
+
+یک پیشنهاد خوب برای قدم بعدی
+
+ترکیب پیشنهادی
+{% for item in related %}
+{{ item.name }}{{ item.price|toman }} تومان↗
+{% endfor %}
 {% endblock %}
