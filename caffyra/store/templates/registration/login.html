@@ -1,0 +1,2 @@
+{% extends 'store/base.html' %}{% load static %}{% block title %}ورود | Caffyra{% endblock %}{% block content %}
+<section class="auth"><div class="auth-card"><img class="logo logo-lg" src="{% static 'store/logo.svg' %}" alt="Caffyra"><h1>خوش برگشتی!</h1><p>قهوه‌ات منتظر است.</p><form method="post">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button auth-btn">ورود</button></form><a href="{% url 'register' %}">تازه اینجایی؟ حساب بساز</a></div></section>{% endblock %}

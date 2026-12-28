@@ -1,0 +1,1 @@
+{% extends "store/base.html" %}{% block content %}<section class="article-page"><h1>منبع عکس‌ها</h1>{% for name, c in items.items %}<p><a href="{{ c.source }}">{{ name }}</a> {{ c.license }}</p>{% empty %}<p>هنوز عکسی دانلود نشده است.</p>{% endfor %}</section>{% endblock %}
