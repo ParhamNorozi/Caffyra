@@ -1,0 +1,42 @@
+{
+ "beans-1.jpg": {
+  "source": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg",
+  "license": "Public domain"
+ },
+ "beans-2.jpg": {
+  "source": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans_on_the_surface._01.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "beans-3.jpg": {
+  "source": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans_on_the_surface._02.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "beans-4.jpg": {
+  "source": "https://commons.wikimedia.org/wiki/File:Coffee_beans_roasted.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "beans-5.jpg": {
+  "source": "https://commons.wikimedia.org/wiki/File:Roasted_Coffee_Beans_Texture.jpg",
+  "license": "CC BY-SA 3.0"
+ },
+ "beans-6.jpg": {
+  "source": "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans_(14562943389).jpg",
+  "license": "CC BY 2.0"
+ },
+ "beans-7.jpg": {
+  "source": "https://commons.wikimedia.org/wiki/File:Pre-roasted_Coffee_Beans_(11516809276).jpg",
+  "license": "CC BY 2.0"
+ },
+ "beans-8.jpg": {
+  "source": "https://commons.wikimedia.org/wiki/File:Roasted_Coffee_Beans_in_Hermetic_Jar.jpg",
+  "license": "CC BY-SA 3.0"
+ },
+ "hand-grinder.jpg": {
+  "source": "https://commons.wikimedia.org/wiki/File:Manual_coffee_grinder_brazil.jpg",
+  "license": "CC BY-SA 4.0"
+ },
+ "moka-pot.jpg": {
+  "source": "https://commons.wikimedia.org/wiki/File:Moka_KILT._01.jpg",
+  "license": "CC BY-SA 3.0"
+ }
+}
