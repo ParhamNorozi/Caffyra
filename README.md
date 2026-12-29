@@ -10,10 +10,13 @@ A Persian-language Django storefront concept for specialty coffee, brewing equip
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Language](https://img.shields.io/badge/Interface-Persian%20%7C%20RTL-orange)](#)
 
-<a href="https://parhamnorozi.github.io/caffyra/">
-  <img src="docs/screenshots/caffyra-homepage.png" alt="Caffyra homepage preview — click to open the GitHub Pages showcase" width="100%">
-</a>
-
+<p align="center">
+  <a href="https://parhamnorozi.github.io/caffyra/">
+    <img src="docs/screenshots/caffyra-homepage.png"
+         alt="پیش‌نمایش صفحهٔ اصلی Caffyra"
+         width="100%">
+  </a>
+</p>
 **[Open the GitHub Pages showcase](https://parhamnorozi.github.io/caffyra/)** · **[Read this page in Persian](README.fa.md)**
 
 </div>
