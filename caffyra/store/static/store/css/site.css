@@ -46,3 +46,7 @@ a:hover>.i-heart{animation:beat .7s infinite;fill:currentColor}a:hover>.i-cart{a
 .product-detail-copy{display:block;min-width:0;max-width:100%;text-align:right}
 .product-detail-copy h1,.product-detail-copy p,.product-detail-copy form{max-width:100%}
 @media(max-width:760px){.product-detail{grid-template-columns:minmax(0,1fr)!important;gap:24px}.product-detail-image{min-height:300px}}
+
+/* Dark mode: keep the coffee recommendation heading readable on its orange panel. */
+html[data-theme=dark] .quiz-result h2,
+html[data-theme=dark] .quiz-result h2 em{color:#111!important}

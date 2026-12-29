@@ -1,8 +1,9 @@
 from decimal import Decimal
+from pathlib import Path
 from django.contrib.auth.models import User
 from django.test import Client, TestCase
 from django.urls import reverse
-from .catalog import COFFEES
+from .catalog import COFFEES, LOCATIONS
 from .models import ContactMessage, NewsletterSubscriber, Order
 
 class StorePageTests(TestCase):
@@ -38,7 +39,13 @@ class StorePageTests(TestCase):
     def test_locations_disclose_sample_data(self):
         response = self.client.get(reverse("locations"))
         self.assertContains(response, "نشانی نمونه")
-        self.assertContains(response, "+1 (555) 010-2040")
+        self.assertContains(response, "تهران،")
+        self.assertContains(response, "۰۲۱-۵۵۵۰-۲۰۴۰")
+        self.assertContains(response, "نقشهٔ مصور و مفهومی تهران")
+        self.assertNotContains(response, "ساکرامنتو")
+        self.assertNotContains(response, "دیویس")
+        self.assertTrue(all(place["district"].startswith("تهران · ") for place in LOCATIONS))
+        self.assertTrue(all(35.6 <= place["lat"] <= 35.9 and 51.2 <= place["lng"] <= 51.6 for place in LOCATIONS))
         self.assertEqual(self.client.get(reverse("locations"), {"q": "not-a-neighborhood"}).status_code, 200)
 
 class StoreFlowTests(TestCase):
@@ -82,6 +89,17 @@ class StoreFlowTests(TestCase):
         self.assertEqual(Order.objects.count(), 0)
         self.assertContains(self.client.get(reverse("checkout")), "نشانی تحویل")
 
+    def test_checkout_shipping_display_uses_toman_amounts(self):
+        self.client.post(reverse("add_to_cart", kwargs={"slug": COFFEES[0]["id"]}), {"quantity": 1})
+        response = self.client.get(reverse("checkout"))
+        self.assertContains(response, 'data-free-threshold="1500000"')
+        self.assertContains(response, "90٬000 تومان")
+        self.assertContains(response, "۲۲۰٬۰۰۰ تومان")
+        source = (Path(__file__).parent / "static" / "store" / "js" / "site.js").read_text(encoding="utf-8")
+        self.assertIn("fee=express?220000:(subtotal>=threshold?0:90000)", source)
+        self.assertIn("Intl.NumberFormat('fa-IR')", source)
+        self.assertNotIn("دلار", source)
+
     def test_express_shipping_is_not_misrepresented_as_free(self):
         self.client.post(reverse("add_to_cart", kwargs={"slug": COFFEES[0]["id"]}), {"quantity": 1})
         payload = {"full_name": "Test Guest", "email": "express@example.test", "address": "1 Demo Lane", "city": "Sacramento", "region": "CA", "postal_code": "95814", "country": "United States", "delivery": "express", "payment_method": "demo", "accepted_terms": "on"}
@@ -119,6 +137,12 @@ class StoreFlowTests(TestCase):
         self.assertEqual(User.objects.get(username="coffee-fan").email, "fan@example.test")
         self.assertEqual(self.client.get(reverse("account")).status_code, 200)
         self.assertEqual(self.client.post(reverse("logout")).status_code, 302)
+
+    def test_register_short_password_error_is_persian(self):
+        response = self.client.post(reverse("register"), {"username": "length-user", "email": "length@example.test", "password1": "short", "password2": "short"})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "گذرواژه باید دست‌کم ۸ نویسه داشته باشد.")
+        self.assertNotContains(response, "This password is too short")
 
     def test_csrf_is_enforced_for_state_changing_routes(self):
         client = Client(enforce_csrf_checks=True)
