@@ -11,13 +11,14 @@ A Persian-language Django storefront concept for specialty coffee, brewing equip
 [![Language](https://img.shields.io/badge/Interface-Persian%20%7C%20RTL-orange)](#)
 
 <p align="center">
-  <a href="https://parhamnorozi.github.io/caffyra/">
+  <a href="https://parhamnorozi.github.io/Caffyra/">
     <img src="docs/screenshots/caffyra-homepage.png"
          alt="پیش‌نمایش صفحهٔ اصلی Caffyra"
          width="100%">
   </a>
 </p>
-**[Open the GitHub Pages showcase](https://parhamnorozi.github.io/caffyra/)** · **[Read this page in Persian](README.fa.md)**
+
+**[Open the GitHub Pages showcase](https://parhamnorozi.github.io/Caffyra/)** · **[Read this page in Persian](README.fa.md)**
 
 </div>
 
@@ -79,7 +80,7 @@ Article and editorial photographs live in `caffyra/store/static/store/photos/`. 
 
 ## GitHub Pages and the Django app
 
-The screenshot above links to the static project showcase at `https://parhamnorozi.github.io/caffyra/`. The showcase is published from the `main` branch and `/docs` folder. See GitHub's official guides for [publishing from a branch](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [what GitHub Pages hosts](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+The screenshot above links to the static project showcase at `https://parhamnorozi.github.io/Caffyra/`. The showcase is published from the `main` branch and `/docs` folder. See GitHub's official guides for [publishing from a branch](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [what GitHub Pages hosts](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
 
 GitHub Pages serves static HTML, CSS, and JavaScript. It cannot run this Django application, process forms, or provide a working cart and checkout. To run the full interactive site, deploy the Django app to a Python hosting service and connect that deployment URL to the showcase.
 
