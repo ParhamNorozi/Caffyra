@@ -13,5 +13,5 @@ def store_context(request):
         "favorite_count": favorite_count,
         "supported_languages": settings.LANGUAGES,
         "brand_name": "Caffyra",
-        "free_shipping_threshold": 45,
+        "free_shipping_threshold": 1500000,
     }
