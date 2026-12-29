@@ -11,12 +11,12 @@
 [![رابط](https://img.shields.io/badge/رابط-فارسی%20%7C%20راست‌چین-orange)](#)
 
 <p align="center">
-  <a href="https://parhamnorozi.github.io/caffyra/">
+  <a href="https://parhamnorozi.github.io/Caffyra/">
     <img src="docs/screenshots/caffyra-homepage.png" alt="پیش‌نمایش واقعی صفحهٔ اصلی Caffyra" width="100%">
   </a>
 </p>
 
-**[باز کردن ویترین پروژه در GitHub Pages](https://parhamnorozi.github.io/caffyra/)** · **[خواندن README انگلیسی](README.md)**
+**[باز کردن ویترین پروژه در GitHub Pages](https://parhamnorozi.github.io/Caffyra/)** · **[خواندن README انگلیسی](README.md)**
 
 </div>
 
@@ -84,7 +84,7 @@ python manage.py test
 
 ## ویترین GitHub Pages و برنامهٔ Django
 
-عکس بالای این صفحه به ویترین ایستای پروژه در [parhamnorozi.github.io/caffyra](https://parhamnorozi.github.io/caffyra/) وصل است. GitHub Pages فایل‌های ایستای HTML، CSS و JavaScript را میزبانی می‌کند؛ برنامهٔ Python/Django، فرم‌ها، سبد خرید و پرداخت روی آن اجرا نمی‌شوند. این نشانی فقط صفحهٔ معرفی و پیش‌نمایش است. برای اجرای فروشگاه تعاملی، برنامه را روی سرویس میزبانیِ پشتیبان Python قرار دهید.
+عکس بالای این صفحه به ویترین ایستای پروژه در [parhamnorozi.github.io/Caffyra](https://parhamnorozi.github.io/Caffyra/) وصل است. GitHub Pages فایل‌های ایستای HTML، CSS و JavaScript را میزبانی می‌کند؛ برنامهٔ Python/Django، فرم‌ها، سبد خرید و پرداخت روی آن اجرا نمی‌شوند. این نشانی فقط صفحهٔ معرفی و پیش‌نمایش است. برای اجرای فروشگاه تعاملی، برنامه را روی سرویس میزبانیِ پشتیبان Python قرار دهید.
 
 راهنمای رسمی GitHub: [انتخاب شاخه و پوشهٔ انتشار](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) · [GitHub Pages چیست؟](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
 
