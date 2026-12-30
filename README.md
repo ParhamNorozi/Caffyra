@@ -11,13 +11,14 @@ A Persian-language Django storefront concept for specialty coffee, brewing equip
 [![Language](https://img.shields.io/badge/Interface-Persian%20%7C%20RTL-orange)](#)
 
 <p align="center">
-  <a href="https://parhamnorozi.github.io/caffyra/">
+  <a href="https://parhamnorozi.github.io/Caffyra/">
     <img src="docs/screenshots/caffyra-homepage.png"
          alt="پیش‌نمایش صفحهٔ اصلی Caffyra"
          width="100%">
   </a>
 </p>
-**[Open the GitHub Pages showcase](https://parhamnorozi.github.io/caffyra/)** · **[Read this page in Persian](README.fa.md)**
+
+**[Open the GitHub Pages showcase](https://parhamnorozi.github.io/Caffyra/)** · **[Read this page in Persian](README.fa.md)**
 
 </div>
 
@@ -39,10 +40,11 @@ Caffyra is a Django storefront concept built around specialty coffee and home br
 
 ## Run locally
 
-Python 3.12 or later is recommended.
+Python 3.12 or later is recommended. From the repository root, enter the Django project folder first.
 
 ```bash
-# 1. Create and activate a virtual environment
+# 1. Enter the Django project folder and create a virtual environment
+cd caffyra
 python -m venv .venv
 
 # Windows PowerShell
@@ -72,30 +74,31 @@ python manage.py test
 
 ## Product photography
 
-Product images live in `store/static/store/products/`. Each image filename must match the product `id` in `store/catalog.py`. For example, product id `ethiopia-halo` uses `ethiopia-halo.jpg`.
+Product images live in `caffyra/store/static/store/products/`. Each image filename must match the product `id` in `caffyra/store/catalog.py`. For example, product id `ethiopia-halo` uses `ethiopia-halo.jpg`.
 
-Article and editorial photographs live in `store/static/store/photos/`. The opening coffee video and its poster live in `store/static/store/media/`.
+Article and editorial photographs live in `caffyra/store/static/store/photos/`. The opening coffee video and its poster live in `caffyra/store/static/store/media/`.
 
 ## GitHub Pages and the Django app
 
-The screenshot above links to the static project showcase at `https://parhamnorozi.github.io/caffyra/`. Enable it in the repository settings under **Settings → Pages** by selecting the `main` branch and the `/docs` folder. See GitHub's official guides for [publishing from a branch](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [how Pages works](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages).
+The screenshot above links to the static project showcase at `https://parhamnorozi.github.io/Caffyra/`. The showcase is published from the `main` branch and `/docs` folder. See GitHub's official guides for [publishing from a branch](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [what GitHub Pages hosts](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
 
 GitHub Pages serves static HTML, CSS, and JavaScript. It cannot run this Django application, process forms, or provide a working cart and checkout. To run the full interactive site, deploy the Django app to a Python hosting service and connect that deployment URL to the showcase.
 
 ## Project structure
 
 ```text
-caffyra/
-├── caffyra/                 # Django settings, URLs, ASGI and WSGI
-├── store/                   # Catalogue, views, models, templates and tests
-│   └── static/store/
-│       ├── products/         # Product images named by product id
-│       ├── photos/           # Journal and editorial photography
-│       └── media/            # Opening video and poster
-├── docs/                     # GitHub Pages project showcase and screenshot
-├── .github/workflows/        # Automated Django checks and tests
-├── manage.py
-└── requirements.txt
+Caffyra/
+├── README.md
+├── README.fa.md
+├── docs/                              # GitHub Pages showcase and screenshot
+│   ├── index.html
+│   ├── COMMIT-GUIDE.md
+│   └── screenshots/caffyra-homepage.png
+└── caffyra/                           # Django project
+    ├── caffyra/                       # Settings, URLs, ASGI and WSGI
+    ├── store/                          # App code, templates and static assets
+    ├── manage.py
+    └── requirements.txt
 ```
 
 ## Documentation and commits
