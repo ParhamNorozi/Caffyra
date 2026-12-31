@@ -3,7 +3,7 @@ from store.photos import photo
 
 COFFEES = [
     {
-        "id": "ethiopia-halo", "name": "هالو · اتیوپی", "kind": "single-origin",
+        "id": "ethiopia-halo", "name": "هالو · اتوبی ", "kind": "single-origin",
         "origin": "گوجی، اتیوپی", "region": "آفریقا", "process": "طبیعی", "roast": "Light",
         "price": 24.00, "weight": "۳۴۰ گرم", "tasting": ["بلوبری", "یاس", "خرده‌کاکائو"],
         "flavor": "fruit", "acidity": "bright", "sweetness": "high", "caffeine": "regular",
